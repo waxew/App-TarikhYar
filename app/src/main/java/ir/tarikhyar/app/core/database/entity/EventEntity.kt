@@ -1,0 +1,13 @@
+package ir.tarikhyar.app.core.database.entity
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "events")
+data class EventEntity(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    val title: String,
+    val dateSolar: String,
+    val description: String = ""
+)
