@@ -14,7 +14,7 @@
 - Validity: `2026-08-25` through `2054-01-10`
 
 ## تنظیم امن GitHub Actions
-مالک مخزن باید در Settings → Secrets and variables → Actions، چهار Repository Secret زیر را با مقادیر Keystore اصلی تنظیم کند:
+مالک مخزن باید در Settings → Secrets and variables → Actions، سه Repository Secret زیر را با مقادیر Keystore اصلی تنظیم کند:
 
 - `TARIKHYAR_KEYSTORE_BASE64`: محتوای فایل JKS اصلی به صورت Base64
 - `TARIKHYAR_KEYSTORE_PASSWORD`: رمز Keystore
