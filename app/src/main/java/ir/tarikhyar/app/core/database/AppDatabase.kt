@@ -9,7 +9,7 @@ import ir.tarikhyar.app.core.database.entity.PersonEntity
 
 @Database(
     entities = [EventEntity::class, PersonEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
