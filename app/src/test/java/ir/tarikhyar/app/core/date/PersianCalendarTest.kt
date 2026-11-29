@@ -79,5 +79,49 @@ class PersianCalendarTest {
         assertEquals(PersianDate(1400, 12, 29), result)
     // راهنما: این خط محدوده بلوک یا فراخوانی فعلی را باز یا بسته می‌کند.
     }
+
+    @Test
+    fun monthLengthsAndInvalidDatesAreHandled() {
+        assertEquals(31, PersianCalendar.monthLength(1405, 1))
+        assertEquals(30, PersianCalendar.monthLength(1405, 7))
+        assertEquals(29, PersianCalendar.monthLength(1400, 12))
+        assertEquals(30, PersianCalendar.monthLength(1399, 12))
+        assertFalse(PersianCalendar.isValid(PersianDate(1405, 13, 1)))
+        assertFalse(PersianCalendar.isValid(PersianDate(1405, 1, 32)))
+    }
+
+    @Test
+    fun addingDaysCrossesPersianYearBoundary() {
+        assertEquals(
+            PersianDate(1405, 1, 1),
+            PersianCalendar.addDays(PersianDate(1404, 12, 29), 1),
+        )
+        assertEquals(
+            PersianDate(1404, 12, 29),
+            PersianCalendar.addDays(PersianDate(1405, 1, 1), -1),
+        )
+    }
+
+    @Test
+    fun addingMonthsClampsToTargetMonthLength() {
+        assertEquals(
+            PersianDate(1400, 7, 30),
+            PersianCalendar.addMonths(PersianDate(1400, 6, 31), 1),
+        )
+        assertEquals(
+            PersianDate(1399, 12, 30),
+            PersianCalendar.addMonths(PersianDate(1399, 11, 30), 1),
+        )
+    }
+
+    @Test
+    fun comparisonAndDifferenceRespectDirection() {
+        val earlier = PersianDate(1405, 1, 1)
+        val later = PersianDate(1405, 1, 10)
+        assertTrue(PersianCalendar.compare(later, earlier) > 0)
+        assertEquals(9L, PersianCalendar.daysBetween(earlier, later))
+        assertEquals(-9L, PersianCalendar.daysBetween(later, earlier))
+    }
+
 // راهنما: این خط محدوده بلوک یا فراخوانی فعلی را باز یا بسته می‌کند.
 }
