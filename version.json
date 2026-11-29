@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 20,
-  "latestVersionName": "2.0.0",
-  "message": "نسخه 2.0 با پروفایل‌ها، تقویم ماهانه، یادآوری، ابزارهای حرفه‌ای، ویجت، پشتیبان رمزگذاری‌شده و شخصی‌سازی کامل منتشر شد.",
+  "latestVersionCode": 30,
+  "latestVersionName": "3.0.0",
+  "message": "تاریخ‌یار ۳ با داشبورد مدرن، زیرساخت پایدارتر و حفظ داده‌های نسخه قبل.",
   "downloadUrl": "https://github.com/waxew/App-TarikhYar/releases"
 }
