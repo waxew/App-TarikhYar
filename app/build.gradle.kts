@@ -9,6 +9,7 @@ plugins {
     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android")
 // راهنما: این خط محدوده بلوک یا فراخوانی فعلی را باز یا بسته می‌کند.
 }
 
@@ -109,6 +110,8 @@ dependencies {
     // راهنما: این خط یک وابستگی را برای نوع Build مربوطه به پروژه اضافه می‌کند.
     implementation("androidx.activity:activity-compose:1.13.0")
     // Room is required by the database entities, DAOs and migration sources already present.
+    implementation("com.google.dagger:hilt-android:2.57.2")
+    ksp("com.google.dagger:hilt-compiler:2.57.2")
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
