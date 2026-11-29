@@ -12,7 +12,7 @@ object Migration_1_2 {
                     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                     title TEXT NOT NULL,
                     dateSolar TEXT NOT NULL,
-                    description TEXT
+                    description TEXT NOT NULL
                 )
                 """.trimIndent()
             )
@@ -22,7 +22,7 @@ object Migration_1_2 {
                 CREATE TABLE IF NOT EXISTS persons (
                     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
                     name TEXT NOT NULL,
-                    phone TEXT
+                    phone TEXT NOT NULL
                 )
                 """.trimIndent()
             )
