@@ -70,7 +70,7 @@ fun TarikhYarHomeScreenV3(
                     .padding(22.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(PersianFormat.weekday(gregorianToday), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.88f))
+                    Text(PersianFormat.weekday(gregorianToday.dayOfWeek), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.88f))
                     Text(PersianFormat.persianDate(today), style = MaterialTheme.typography.headlineMedium, color = Color.White, fontWeight = FontWeight.ExtraBold)
                     Text(PersianFormat.gregorian(gregorianToday), style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
                     Spacer(Modifier.height(6.dp))
