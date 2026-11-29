@@ -5,12 +5,20 @@
 
 `DA:C0:41:90:7D:62:7E:25:0A:AE:55:D7:F9:0B:A6:58:77:E0:F1:45:CC:BA:55:6B:A1:26:AC:8E:84:C3:BA:38`
 
+## مشخصات گواهی رسمی نسخه 2.0
+- Alias: `tarikhyar`
+- Public key: RSA 4096-bit
+- Certificate signature algorithm: `SHA384withRSA`
+- Certificate SHA-256: `DA:C0:41:90:7D:62:7E:25:0A:AE:55:D7:F9:0B:A6:58:77:E0:F1:45:CC:BA:55:6B:A1:26:AC:8E:84:C3:BA:38`
+- Certificate SHA-1: `F4:02:39:3F:C6:82:AD:E6:E6:6B:92:E4:BD:9C:8C:6B:3E:12:70:66`
+- Validity: `2026-08-25` through `2054-01-10`
+
 ## تنظیم امن GitHub Actions
 مالک مخزن باید در Settings → Secrets and variables → Actions، چهار Repository Secret زیر را با مقادیر Keystore اصلی تنظیم کند:
 
 - `TARIKHYAR_KEYSTORE_BASE64`: محتوای فایل JKS اصلی به صورت Base64
 - `TARIKHYAR_KEYSTORE_PASSWORD`: رمز Keystore
-- `TARIKHYAR_KEY_ALIAS`: نام Alias اصلی
+- `TARIKHYAR_KEY_ALIAS`: `tarikhyar`
 - `TARIKHYAR_KEY_PASSWORD`: رمز کلید Alias
 
 سپس در Settings → Secrets and variables → Actions → Variables، متغیر زیر را بسازد:
