@@ -53,3 +53,89 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  sign-release:
+    name: Sign and verify update-compatible APK
+    needs: android
+    if: ${{ vars.TARIKHYAR_RELEASE_SIGNING_ENABLED == 'true' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download unsigned APK
+        uses: actions/download-artifact@v4
+        with:
+          name: tarikhyar-release-unsigned
+          path: unsigned
+
+      - name: Sign with the existing TarikhYar release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TARIKHYAR_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.TARIKHYAR_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.TARIKHYAR_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.TARIKHYAR_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +x
+
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required signing secret $name is not configured."
+              exit 1
+            fi
+          done
+
+          UNSIGNED_APK="$(find unsigned -type f -name '*.apk' -print -quit)"
+          if [ -z "$UNSIGNED_APK" ]; then
+            echo "::error::Unsigned APK artifact was not found."
+            exit 1
+          fi
+
+          KEYSTORE_PATH="$RUNNER_TEMP/tarikhyar-release.jks"
+          SIGNED_APK="$RUNNER_TEMP/TarikhYar-3.0.0.apk"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -type f -name zipalign | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ] || [ -z "$AAPT" ] || [ -z "$ZIPALIGN" ]; then
+            echo "::error::Android build-tools (apksigner/aapt/zipalign) are unavailable."
+            exit 1
+          fi
+
+          "$ZIPALIGN" -f -v 4 "$UNSIGNED_APK" "$RUNNER_TEMP/TarikhYar-3.0.0-aligned.apk"
+          "$APKSIGNER" sign \
+            --ks "$KEYSTORE_PATH" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEY_PASSWORD \
+            --out "$SIGNED_APK" \
+            "$RUNNER_TEMP/TarikhYar-3.0.0-aligned.apk"
+
+          "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK" > "$RUNNER_TEMP/signature-report.txt"
+          ACTUAL_CERT="$(awk -F': ' 'tolower($1) ~ /certificate sha-256 digest/ {print $2; exit}' "$RUNNER_TEMP/signature-report.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_CERT="DAC041907D627E250AAE55D7F90BA65877E0F145CCBA556BA126AC8E84C3BA38"
+          if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
+            echo "::error::Release certificate mismatch. Refusing to publish an incompatible update."
+            exit 1
+          fi
+
+          BADGING="$("$AAPT" dump badging "$SIGNED_APK")"
+          echo "$BADGING" | grep -F "package: name='ir.tarikhyar.app' versionCode='30' versionName='3.0.0'" >/dev/null || {
+            echo "::error::APK package/version metadata does not match TarikhYar 3.0."
+            exit 1
+          }
+
+          "$APKSIGNER" verify --verbose "$SIGNED_APK"
+          rm -f "$KEYSTORE_PATH" "$RUNNER_TEMP/TarikhYar-3.0.0-aligned.apk"
+          cp "$SIGNED_APK" TarikhYar-3.0.0.apk
+          echo "Signed APK passed certificate, package, version and signature checks."
+
+      - name: Upload signed update APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TarikhYar-3.0.0-signed-update
+          path: TarikhYar-3.0.0.apk
+          if-no-files-found: error
+          retention-days: 30
