@@ -71,7 +71,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.TARIKHYAR_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.TARIKHYAR_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.TARIKHYAR_KEY_ALIAS }}
+          KEY_ALIAS: tarikhyar
           KEY_PASSWORD: ${{ secrets.TARIKHYAR_KEY_PASSWORD }}
         shell: bash
         run: |
