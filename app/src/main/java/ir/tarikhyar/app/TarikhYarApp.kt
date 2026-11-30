@@ -286,7 +286,7 @@ fun TarikhYarApp() {
                 // راهنما: این when بر اساس مقدار ورودی یکی از مسیرهای مشخص را انتخاب می‌کند.
                 when (currentScreen) {
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
-                    AppScreen.HOME -> TarikhYarHomeScreenV3(navigate, { scope.launch { drawerState.open() } }, pageModifier)
+                    AppScreen.HOME -> HomeScreen(navigate, { scope.launch { drawerState.open() } }, pageModifier)
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
                     AppScreen.AGE -> AgeScreen(goBack, pageModifier)
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
