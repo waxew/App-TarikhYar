@@ -26,7 +26,7 @@
 2. `TARIKHYAR_KEYSTORE_PASSWORD`: مقدار فایل `keystore_password.txt` داخل بسته.
 3. `TARIKHYAR_KEY_PASSWORD`: مقدار فایل `key_password.txt` داخل بسته.
 
-سپس در تب Variables متغیر زیر را ایجاد کنید:
+در شاخه release/v3.0.0 امضا الزامی است. برای فعال کردن امضا در شاخه‌های دیگر، متغیر زیر را در تب Variables ایجاد کنید:
 
 `TARIKHYAR_RELEASE_SIGNING_ENABLED=true`
 
@@ -36,7 +36,7 @@ Alias در Workflow به‌صورت ثابت `tarikhyar_v3` تنظیم شده و
 
 ## رفتار CI
 - تست‌ها و ساخت APK بدون امضا در Job اول اجرا می‌شوند.
-- Job امضا فقط در رویداد Push یا اجرای دستی و با فعال بودن Variable و Secretها اجرا می‌شود.
+- در Push یا اجرای دستی شاخه release/v3.0.0، Job امضا اجرا می‌شود و کمبود Secret باعث خطای صریح خواهد شد. ورودی بدون امضا با پسوند bin بین Jobها منتقل می‌شود. تنها فایل مناسب نصب عمومی در Artifact با نام TarikhYar-3.0.0-signed-release قرار دارد.
 - امضا با Alias جدید انجام می‌شود.
 - apksigner امضا را بررسی می‌کند.
 - SHA-256 گواهی با اثر انگشت بالا تطبیق داده می‌شود.
@@ -51,7 +51,7 @@ Alias در Workflow به‌صورت ثابت `tarikhyar_v3` تنظیم شده و
 - دسترسی به کلید را به مالک انتشار محدود کنید.
 
 ## چک‌لیست قبل از توزیع
-1. GitHub Secrets و Variable تنظیم شوند.
+1. GitHub Secrets امضا تنظیم شوند.
 2. CI و امضای Release موفق شوند.
 3. SHA-256 و مشخصات Package/Version تأیید شوند.
 4. نصب تازه نسخه 3.0 روی دستگاه تمیز آزمایش شود.
