@@ -115,7 +115,7 @@ jobs:
 
           "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK" > "$RUNNER_TEMP/signature-report.txt"
           ACTUAL_CERT="$(awk -F': ' 'tolower($1) ~ /certificate sha-256 digest/ {print $2; exit}' "$RUNNER_TEMP/signature-report.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
-          EXPECTED_CERT="A5AE2D958DB609248994A6E127977EFCF1758B409D3E71962C9CC7C22006AD0C"
+          EXPECTED_CERT="D59466B1BA7B5556894E3EAC4430526972C337ED1798C04BFC390558D0C41D12"
           if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
             echo "::error::Release certificate mismatch. Refusing to publish an APK signed with an unexpected key."
             exit 1
