@@ -89,7 +89,7 @@ import ir.tarikhyar.app.feature.events.AgeEventsScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.favorites.FavoritesScreen» را برای استفاده در این فایل وارد می‌کند.
 import ir.tarikhyar.app.feature.favorites.FavoritesScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.home.HomeScreen» را برای استفاده در این فایل وارد می‌کند.
-import ir.tarikhyar.app.feature.home.TarikhYarHomeScreenV3
+import ir.tarikhyar.app.feature.home.HomeScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.notifications.NotificationsScreen» را برای استفاده در این فایل وارد می‌کند.
 import ir.tarikhyar.app.feature.notifications.NotificationsScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.personalevents.PersonalEventsScreen» را برای استفاده در این فایل وارد می‌کند.
