@@ -89,7 +89,7 @@ import ir.tarikhyar.app.feature.events.AgeEventsScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.favorites.FavoritesScreen» را برای استفاده در این فایل وارد می‌کند.
 import ir.tarikhyar.app.feature.favorites.FavoritesScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.home.HomeScreen» را برای استفاده در این فایل وارد می‌کند.
-import ir.tarikhyar.app.feature.home.HomeScreen
+import ir.tarikhyar.app.feature.home.TarikhYarHomeScreenV3
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.notifications.NotificationsScreen» را برای استفاده در این فایل وارد می‌کند.
 import ir.tarikhyar.app.feature.notifications.NotificationsScreen
 // راهنما: این import وابستگی «ir.tarikhyar.app.feature.personalevents.PersonalEventsScreen» را برای استفاده در این فایل وارد می‌کند.
@@ -286,7 +286,7 @@ fun TarikhYarApp() {
                 // راهنما: این when بر اساس مقدار ورودی یکی از مسیرهای مشخص را انتخاب می‌کند.
                 when (currentScreen) {
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
-                    AppScreen.HOME -> HomeScreen(navigate, { scope.launch { drawerState.open() } }, pageModifier)
+                    AppScreen.HOME -> TarikhYarHomeScreenV3(navigate, { scope.launch { drawerState.open() } }, pageModifier)
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
                     AppScreen.AGE -> AgeScreen(goBack, pageModifier)
                     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.

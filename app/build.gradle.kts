@@ -8,6 +8,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
     id("org.jetbrains.kotlin.plugin.compose")
+    id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android")
 // راهنما: این خط محدوده بلوک یا فراخوانی فعلی را باز یا بسته می‌کند.
 }
 
@@ -27,9 +29,9 @@ android {
         // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
         targetSdk = 36
         // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
-        versionCode = 20
+        versionCode = 30
         // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
-        versionName = "2.0.0"
+        versionName = "3.0.0"
         // راهنما: این دستور بخشی از منطق، داده یا چیدمان همین بخش را پیاده‌سازی می‌کند.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     // راهنما: این خط محدوده بلوک یا فراخوانی فعلی را باز یا بسته می‌کند.
@@ -96,6 +98,8 @@ android {
 }
 
 // راهنما: این بلوک کتابخانه‌های مورد نیاز پروژه را به سیستم Build معرفی می‌کند.
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
+
 dependencies {
     // BOM نسخه کتابخانه‌های Compose را با هم هماهنگ نگه می‌دارد.
     // راهنما: این val یک مقدار فقط‌خواندنی را برای استفاده در منطق جاری نگهداری می‌کند.
@@ -107,6 +111,12 @@ dependencies {
 
     // راهنما: این خط یک وابستگی را برای نوع Build مربوطه به پروژه اضافه می‌کند.
     implementation("androidx.activity:activity-compose:1.13.0")
+    // Room is required by the database entities, DAOs and migration sources already present.
+    implementation("com.google.dagger:hilt-android:2.57.2")
+    ksp("com.google.dagger:hilt-compiler:2.57.2")
+    implementation("androidx.room:room-runtime:2.8.4")
+    implementation("androidx.room:room-ktx:2.8.4")
+    ksp("androidx.room:room-compiler:2.8.4")
     // راهنما: این خط یک وابستگی را برای نوع Build مربوطه به پروژه اضافه می‌کند.
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
     // راهنما: این خط یک وابستگی را برای نوع Build مربوطه به پروژه اضافه می‌کند.

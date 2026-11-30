@@ -8,6 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import ir.tarikhyar.app.core.database.migration.Migration_1_2
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -23,7 +24,7 @@ object DatabaseModule {
             AppDatabase::class.java,
             "tarikhyar_database"
         )
-            .fallbackToDestructiveMigration()
+            .addMigrations(Migration_1_2.INSTANCE)
             .build()
     }
 
