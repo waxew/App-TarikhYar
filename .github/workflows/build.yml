@@ -55,7 +55,7 @@ jobs:
           retention-days: 14
 
   sign-release:
-    name: Sign and verify update-compatible APK
+    name: Sign and verify TarikhYar 3.0 release APK
     needs: android
     if: ${{ vars.TARIKHYAR_RELEASE_SIGNING_ENABLED == 'true' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
@@ -67,11 +67,11 @@ jobs:
           name: tarikhyar-release-unsigned
           path: unsigned
 
-      - name: Sign with the existing TarikhYar release key
+      - name: Sign with the new TarikhYar v3 release key
         env:
           KEYSTORE_BASE64: ${{ secrets.TARIKHYAR_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.TARIKHYAR_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: tarikhyar
+          KEY_ALIAS: tarikhyar_v3
           KEY_PASSWORD: ${{ secrets.TARIKHYAR_KEY_PASSWORD }}
         shell: bash
         run: |
@@ -115,9 +115,9 @@ jobs:
 
           "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK" > "$RUNNER_TEMP/signature-report.txt"
           ACTUAL_CERT="$(awk -F': ' 'tolower($1) ~ /certificate sha-256 digest/ {print $2; exit}' "$RUNNER_TEMP/signature-report.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
-          EXPECTED_CERT="DAC041907D627E250AAE55D7F90BA65877E0F145CCBA556BA126AC8E84C3BA38"
+          EXPECTED_CERT="A5AE2D958DB609248994A6E127977EFCF1758B409D3E71962C9CC7C22006AD0C"
           if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
-            echo "::error::Release certificate mismatch. Refusing to publish an incompatible update."
+            echo "::error::Release certificate mismatch. Refusing to publish an APK signed with an unexpected key."
             exit 1
           fi
 
@@ -132,10 +132,10 @@ jobs:
           cp "$SIGNED_APK" TarikhYar-3.0.0.apk
           echo "Signed APK passed certificate, package, version and signature checks."
 
-      - name: Upload signed update APK
+      - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: TarikhYar-3.0.0-signed-update
+          name: TarikhYar-3.0.0-signed-release
           path: TarikhYar-3.0.0.apk
           if-no-files-found: error
           retention-days: 30
