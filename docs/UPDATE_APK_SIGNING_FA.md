@@ -12,8 +12,8 @@
 - Key algorithm: RSA 4096-bit
 - Signature algorithm: SHA384withRSA
 - Validity: 10000 days
-- Certificate SHA-256: `A5:AE:2D:95:8D:B6:09:24:89:94:A6:E1:27:97:7E:FC:F1:75:8B:40:9D:3E:71:96:2C:9C:C7:C2:20:06:AD:0C`
-- Certificate SHA-1: `BA:EA:84:C2:3B:F6:81:CF:1B:86:3A:56:43:12:24:A1:57:75:36:E7`
+- Certificate SHA-256: `D5:94:66:B1:BA:7B:55:56:89:4E:3E:AC:44:30:52:69:72:C3:37:ED:17:98:C0:4B:FC:39:05:58:D0:C4:1D:12`
+- Certificate SHA-1: `52:1E:62:A3:66:47:BC:A3:58:86:6A:D0:D5:E2:A0:9D:10:B1:D9:82`
 - Not before: 2026-11-30 17:03:57 UTC
 - Not after: 2054-04-17 17:03:57 UTC
 - Application ID: `ir.tarikhyar.app`
