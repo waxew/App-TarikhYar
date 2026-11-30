@@ -54,6 +54,17 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Package source archive
+        run: git archive --format=zip --prefix=TarikhYar-v3.0.0/ HEAD -o TarikhYar-v3.0.0-source.zip
+
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: TarikhYar-v3.0.0-source
+          path: TarikhYar-v3.0.0-source.zip
+          if-no-files-found: error
+          retention-days: 30
+
   sign-release:
     name: Sign and verify TarikhYar 3.0 release APK
     needs: android
