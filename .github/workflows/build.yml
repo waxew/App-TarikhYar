@@ -65,6 +65,82 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  install-smoke-test:
+    name: Install and launch on Android emulator
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Download unsigned release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: tarikhyar-release-unsigned
+          path: unsigned
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Sign a temporary test copy with APK Signature Schemes v1/v2/v3
+        shell: bash
+        run: |
+          set -euo pipefail
+          UNSIGNED_APK="$(find unsigned -type f -name '*.apk' -print -quit)"
+          test -n "$UNSIGNED_APK"
+
+          KEYSTORE="$RUNNER_TEMP/tarikhyar-smoke.jks"
+          SIGNED_APK="$RUNNER_TEMP/TarikhYar-smoke.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+
+          keytool -genkeypair -noprompt \
+            -keystore "$KEYSTORE" \
+            -storetype JKS \
+            -storepass smoke-store-password \
+            -keypass smoke-key-password \
+            -alias smoke-test \
+            -keyalg RSA -keysize 2048 -validity 30 \
+            -dname "CN=TarikhYar CI Smoke Test, OU=CI, O=TarikhYar, C=IR"
+
+          "$APKSIGNER" sign \
+            --ks "$KEYSTORE" \
+            --ks-key-alias smoke-test \
+            --ks-pass pass:smoke-store-password \
+            --key-pass pass:smoke-key-password \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$SIGNED_APK" \
+            "$UNSIGNED_APK"
+
+          "$APKSIGNER" verify --verbose "$SIGNED_APK" > "$RUNNER_TEMP/smoke-signature.txt"
+          grep -Eq 'Verified using v2 scheme.*true' "$RUNNER_TEMP/smoke-signature.txt"
+          grep -Eq 'Verified using v3 scheme.*true' "$RUNNER_TEMP/smoke-signature.txt"
+
+      - name: Install and launch on Android 11 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            adb install --no-streaming "$RUNNER_TEMP/TarikhYar-smoke.apk"
+            adb shell monkey -p ir.tarikhyar.app 1
+            sleep 12
+            adb shell pm path ir.tarikhyar.app
+            adb logcat -d -v time -t 2000 > "$RUNNER_TEMP/tarikhyar-emulator.log"
+            if grep -E "FATAL EXCEPTION|Fatal signal" "$RUNNER_TEMP/tarikhyar-emulator.log"; then
+              echo "TarikhYar launched but crashed on the Android emulator."
+              exit 1
+            fi
+            echo "TarikhYar installed and launched successfully on Android API 30."
+
   sign-release:
     name: Sign and verify TarikhYar 3.0 release APK
     needs: android
@@ -121,10 +197,21 @@ jobs:
             --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD \
             --key-pass env:KEY_PASSWORD \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
             --out "$SIGNED_APK" \
             "$RUNNER_TEMP/TarikhYar-3.0.0-aligned.apk"
 
           "$APKSIGNER" verify --verbose --print-certs "$SIGNED_APK" > "$RUNNER_TEMP/signature-report.txt"
+          grep -Eq 'Verified using v2 scheme.*true' "$RUNNER_TEMP/signature-report.txt" || {
+            echo "::error::APK Signature Scheme v2 verification failed."
+            exit 1
+          }
+          grep -Eq 'Verified using v3 scheme.*true' "$RUNNER_TEMP/signature-report.txt" || {
+            echo "::error::APK Signature Scheme v3 verification failed."
+            exit 1
+          }
           ACTUAL_CERT="$(awk -F': ' 'tolower($1) ~ /certificate sha-256 digest/ {print $2; exit}' "$RUNNER_TEMP/signature-report.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           EXPECTED_CERT="D59466B1BA7B5556894E3EAC4430526972C337ED1798C04BFC390558D0C41D12"
           if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
