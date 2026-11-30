@@ -1,4 +1,4 @@
-# امضای انتشار TarikhYar 3.0 با کلید جدید
+# امضای انتشار TarikhYar 3.1 با کلید جدید
 
 ## تصمیم انتشار
 کلید قدیمی نسخه 2.0 در دسترس نیست و کاربر صراحتاً ساخت هویت امضای جدید را تأیید کرده است. از این پس کلید جدید زیر، مرجع امضای نسخه 3.0 و تمام به‌روزرسانی‌های بعدی خواهد بود.
@@ -17,7 +17,7 @@
 - Not before: 2026-11-30 17:03:57 UTC
 - Not after: 2054-04-17 17:03:57 UTC
 - Application ID: `ir.tarikhyar.app`
-- TarikhYar 3.0: versionName `3.0.0`, versionCode `30`
+- TarikhYar 3.1: versionName `3.1.0`, versionCode `31`
 
 ## GitHub Actions configuration
 در مخزن GitHub به مسیر Settings → Secrets and variables → Actions بروید و سه Repository Secret زیر را ایجاد کنید:
@@ -26,7 +26,7 @@
 2. `TARIKHYAR_KEYSTORE_PASSWORD`: مقدار فایل `keystore_password.txt` داخل بسته.
 3. `TARIKHYAR_KEY_PASSWORD`: مقدار فایل `key_password.txt` داخل بسته.
 
-در شاخه release/v3.0.0 امضا الزامی است. برای فعال کردن امضا در شاخه‌های دیگر، متغیر زیر را در تب Variables ایجاد کنید:
+در شاخه release/v3.1.0 امضا الزامی است. برای فعال کردن امضا در شاخه‌های دیگر، متغیر زیر را در تب Variables ایجاد کنید:
 
 `TARIKHYAR_RELEASE_SIGNING_ENABLED=true`
 
@@ -36,7 +36,7 @@ Alias در Workflow به‌صورت ثابت `tarikhyar_v3` تنظیم شده و
 
 ## رفتار CI
 - تست‌ها و ساخت APK بدون امضا در Job اول اجرا می‌شوند.
-- در Push یا اجرای دستی شاخه release/v3.0.0، Job امضا اجرا می‌شود و کمبود Secret باعث خطای صریح خواهد شد. ورودی بدون امضا با پسوند bin بین Jobها منتقل می‌شود. تنها فایل مناسب نصب عمومی در Artifact با نام TarikhYar-3.0.0-signed-release قرار دارد.
+- در Push یا اجرای دستی شاخه release/v3.1.0، Job امضا اجرا می‌شود و کمبود Secret باعث خطای صریح خواهد شد. ورودی بدون امضا با پسوند bin بین Jobها منتقل می‌شود. تنها فایل مناسب نصب عمومی در Artifact با نام TarikhYar-3.1.0-signed-release قرار دارد.
 - امضا با Alias جدید انجام می‌شود.
 - apksigner امضا را بررسی می‌کند.
 - SHA-256 گواهی با اثر انگشت بالا تطبیق داده می‌شود.
