@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "release/**"
+      - "v3.1"
   pull_request:
     branches:
       - main
@@ -58,7 +59,7 @@ jobs:
           retention-days: 14
 
       - name: Package source archive
-        run: git archive --format=zip --prefix=TarikhYar-v3.0.0/ HEAD -o TarikhYar-v3.0.0-source.zip
+        run: git archive --format=zip --prefix=TarikhYar-v3.1.0/ HEAD -o TarikhYar-v3.0.0-source.zip
 
       - name: Upload source archive
         uses: actions/upload-artifact@v4
@@ -144,7 +145,7 @@ jobs:
   sign-release:
     name: Sign and verify TarikhYar 3.0 release APK
     needs: android
-    if: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/release/v3.0.0' || vars.TARIKHYAR_RELEASE_SIGNING_ENABLED == 'true') }}
+    if: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/v3.1' || vars.TARIKHYAR_RELEASE_SIGNING_ENABLED == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -179,7 +180,7 @@ jobs:
           fi
 
           KEYSTORE_PATH="$RUNNER_TEMP/tarikhyar-release.jks"
-          SIGNED_APK="$RUNNER_TEMP/TarikhYar-3.0.0.apk"
+          SIGNED_APK="$RUNNER_TEMP/TarikhYar-3.1.0.apk"
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           chmod 600 "$KEYSTORE_PATH"
 
@@ -220,7 +221,7 @@ jobs:
           fi
 
           BADGING="$("$AAPT" dump badging "$SIGNED_APK")"
-          echo "$BADGING" | grep -F "package: name='ir.tarikhyar.app' versionCode='30' versionName='3.0.0'" >/dev/null || {
+          echo "$BADGING" | grep -F "package: name='ir.tarikhyar.app' versionCode='31' versionName='3.1.0'" >/dev/null || {
             echo "::error::APK package/version metadata does not match TarikhYar 3.0."
             exit 1
           }
